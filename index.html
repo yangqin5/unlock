@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ห้องพิมพ์ แต่งรูปและวิดีโอ</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ห้องพิมพ์">
+<meta name="theme-color" content="#d3d5d0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1c1d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>ห้องพิมพ์</h1>
+  <button id="open" class="btn">เปิดไฟล์</button>
+  <button id="save" class="btn solid" disabled>บันทึก</button>
+  <input id="file" type="file" accept="image/*,video/*" hidden>
+</header>
+
+<main id="stage">
+  <canvas id="view" hidden></canvas>
+  <div id="empty">
+    <p class="big">เลือกรูปหรือวิดีโอมาแต่ง</p>
+    <p>ไฟล์อยู่ในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลด</p>
+    <button id="open2" class="btn solid">เลือกจากเครื่อง</button>
+  </div>
+  <p id="tag" hidden>ต้นฉบับ</p>
+  <p id="msg" role="status" hidden></p>
+</main>
+
+<div id="player" hidden>
+  <button id="play" class="icon" aria-label="เล่น"></button>
+  <input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="ตำแหน่งวิดีโอ">
+  <span id="time">0:00</span>
+  <button id="sound" class="btn small" aria-pressed="false">เปิดเสียง</button>
+</div>
+
+<section id="panel" aria-label="ฟิลเตอร์">
+  <nav id="groups"></nav>
+  <div id="strip"></div>
+  <div id="tools">
+    <strong id="fname"></strong>
+    <button id="compare" class="btn small">กดค้างดูต้นฉบับ</button>
+    <button id="reset" class="btn small">คืนค่าเดิม</button>
+  </div>
+  <div id="params"></div>
+</section>
+
+<dialog id="sheet">
+  <h2 id="sheetTitle"></h2>
+  <div id="working"><progress id="bar" max="1" value="0"></progress><p id="status"></p></div>
+  <div id="done">
+    <div id="result"></div>
+    <div id="format" class="seg"><button data-f="jpeg">JPG</button><button data-f="png">PNG</button></div>
+    <p id="note"></p>
+    <button id="share" class="btn solid wide">บันทึกลงรูปภาพ / แชร์</button>
+    <a id="download" class="btn wide">ดาวน์โหลดไฟล์</a>
+  </div>
+  <button id="close" class="btn wide">ปิด</button>
+</dialog>
+<video id="video" playsinline muted loop preload="auto"></video>
+<script type="module" src="app.js"></script>
+</body>
+</html>
