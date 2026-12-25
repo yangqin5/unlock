@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header>
@@ -29,6 +29,7 @@
     <p>ไฟล์อยู่ในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลด</p>
     <button id="open2" class="btn solid">เลือกจากเครื่อง</button>
   </div>
+  <button id="sun" hidden aria-label="จุดแสง ลากเพื่อย้าย"></button>
   <p id="tag" hidden>ต้นฉบับ</p>
   <p id="msg" role="status" hidden></p>
 </main>
@@ -41,7 +42,7 @@
 </div>
 
 <section id="panel" aria-label="ฟิลเตอร์">
-  <nav id="groups"></nav>
+  <nav id="tabs"><div id="groups"></div><button id="frameTab">กรอบ</button></nav>
   <div id="strip"></div>
   <div id="tools">
     <strong id="fname"></strong>
@@ -64,6 +65,6 @@
   <button id="close" class="btn wide">ปิด</button>
 </dialog>
 <video id="video" playsinline muted loop preload="auto"></video>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
