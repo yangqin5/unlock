@@ -35,8 +35,11 @@ h1 { font-size: 21px; font-weight: 700; margin-right: auto; text-shadow: -2px 1p
 .icon.on::before { width: 14px; height: 18px; border: solid; border-width: 0 5px; margin: 0; }
 
 #panel { grid-area: panel; background: var(--panel); display: flex; flex-direction: column; min-height: 0; }
-#groups { display: flex; padding: 0 14px; gap: 20px; border-bottom: 1px solid var(--line); flex: none; }
-#groups button { min-height: 44px; font-weight: 500; color: var(--soft); padding: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+#tabs { display: flex; border-bottom: 1px solid var(--line); flex: none; }
+#groups { display: flex; padding: 0 14px; gap: 20px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; }
+#frameTab { flex: none; padding: 0 16px; font-weight: 600; border-left: 1px solid var(--line); }
+#frameTab[aria-pressed=true] { background: var(--ink); color: var(--panel); }
+#groups button { flex: none; min-height: 44px; font-weight: 500; color: var(--soft); padding: 0; border-bottom: 3px solid transparent; }
 #groups [aria-pressed=true] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
 #strip { display: flex; align-items: flex-start; gap: 8px; overflow-x: auto; padding: 10px 14px 6px; flex: none; scrollbar-width: none; }
 #strip button { flex: none; width: 84px; padding: 0; text-align: left; font-size: 13px; line-height: 1.25; color: var(--soft); }
@@ -84,3 +87,20 @@ progress { width: 100%; height: 8px; accent-color: var(--hot); }
 }
 @media (min-width: 760px) and (orientation: portrait) and (max-width: 999px) { body { grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 38dvh); } #params { columns: 2; column-gap: 32px; } .row { break-inside: avoid; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* สไลเดอร์พารามิเตอร์: กดได้เฉพาะปุ่มกลม */
+.slider { --p: .5; position: relative; height: 44px; margin: 0 13px; touch-action: pan-y; }
+.line { position: absolute; inset: 20px 0 auto; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--ink) calc(var(--p) * 100%), var(--line) 0); pointer-events: none; }
+.knob { position: absolute; top: 0; left: calc(var(--p) * 100%); width: 48px; height: 44px; margin-left: -24px; touch-action: pan-y; cursor: grab; border-radius: 22px; }
+.knob::before { content: ""; box-sizing: border-box; position: absolute; left: 11px; top: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--panel); border: 3px solid var(--ink); transition: transform .1s; }
+.knob.held { cursor: grabbing; } .knob.held::before { transform: scale(1.25); border-color: var(--hot); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; padding: 8px 0; }
+.swatches button { height: 44px; border-radius: 6px; border: 1px solid var(--line); }
+.swatches [aria-pressed=true] { outline: 3px solid var(--hot); outline-offset: 1px; }
+input[type=date] { height: 44px; min-width: 150px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--well); font-size: 16px; }
+
+/* ตัวจับย้ายแสง */
+#sun { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; touch-action: none; cursor: grab; }
+#sun::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .65), inset 0 0 0 1.5px rgb(0 0 0 / .65); transition: transform .1s; }
+#sun::after { content: ""; position: absolute; inset: 25px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgb(0 0 0 / .65); }
+#sun.held { cursor: grabbing; } #sun.held::before { transform: scale(1.35); border-color: var(--hot); }
